@@ -1,0 +1,81 @@
+name: bgisp
+description: "Bangladesh GIS Platform - A comprehensive geospatial data infrastructure application"
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  http: any
+  latlong2: ^0.10.1
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.6
+  excel_plus: ^2.29.4
+  path_provider: any
+  share_plus: ^13.3.1
+  flutter_map: ^8.4.0
+  webview_flutter: ^4.14.1
+  font_awesome_flutter: ^11.0.0
+  connectivity_plus: ^7.3.2
+  fluttertoast: ^10.0.3
+  cached_network_image: ^4.1.1
+  shimmer: ^4.0.0
+  url_launcher: ^6.3.3
+  flutter_dotenv: ^6.0.2
+  flutter_screenutil: ^5.9.3
+  intl: ^0.20.3
+  proj4dart: ^3.0.1
+  fl_chart: ^1.3.2
+  public_file_saver: ^1.2.2
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/cegis_logo.png
+    - assets/images/bgisp_logo.png
+    - assets/images/partner1.png
+    - assets/images/partner2.png
+    - assets/images/partner3.png
+    - assets/images/partner4.png
+    - assets/images/partner5.png
+    - assets/images/partner6.png
+    - assets/images/partner7.png
+    - assets/images/partner8.png
+    - assets/slider_images/slider1.png
+    - assets/slider_images/slider2.png
+    - assets/slider_images/slider3.png
+    - assets/slider_images/slider4.png
+    - assets/slider_images/slider5.png
+    - assets/slider_images/slider6.png
+    - assets/slider_images/slider7.jpg
+    - assets/slider_images/slider8.jpg
+
