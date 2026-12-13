@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../api/Contact/contact_api.dart';
 import '../../models/Contact/contact.dart';
 import '../../providers/language_provider.dart';
@@ -51,17 +52,18 @@ class _ContactPageState extends State<ContactPage> {
         setState(() {
           _isSending = false;
           _isSuccess = true;
-          _statusMessage = Provider.of<LanguageProvider>(context, listen: false)
-                  .t['sendMessageSuccess'] ??
+          _statusMessage =
+              Provider.of<LanguageProvider>(
+                context,
+                listen: false,
+              ).t['sendMessageSuccess'] ??
               'Message sent successfully!';
         });
 
-        // Clear form
         _nameController.clear();
         _emailController.clear();
         _messageController.clear();
 
-        // Reset status after 3 seconds
         Future.delayed(const Duration(seconds: 3), () {
           if (mounted) {
             setState(() {
@@ -76,8 +78,11 @@ class _ContactPageState extends State<ContactPage> {
         setState(() {
           _isSending = false;
           _isSuccess = false;
-          _statusMessage = Provider.of<LanguageProvider>(context, listen: false)
-                  .t['sendMessageError'] ??
+          _statusMessage =
+              Provider.of<LanguageProvider>(
+                context,
+                listen: false,
+              ).t['sendMessageError'] ??
               'Failed to send message. Please try again.';
         });
       }
@@ -103,7 +108,6 @@ class _ContactPageState extends State<ContactPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Hero Header
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(40),
@@ -123,7 +127,11 @@ class _ContactPageState extends State<ContactPage> {
                       color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Icon(Icons.mail_outline, color: Colors.white, size: 40),
+                    child: const Icon(
+                      Icons.mail_outline,
+                      color: Colors.white,
+                      size: 40,
+                    ),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -146,7 +154,6 @@ class _ContactPageState extends State<ContactPage> {
               ),
             ),
 
-            // Contact Form Section
             Padding(
               padding: const EdgeInsets.all(24),
               child: Container(
@@ -179,7 +186,11 @@ class _ContactPageState extends State<ContactPage> {
                               ),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.mail_outline, color: Colors.white, size: 24),
+                            child: const Icon(
+                              Icons.mail_outline,
+                              color: Colors.white,
+                              size: 24,
+                            ),
                           ),
                           const SizedBox(width: 16),
                           Text(
@@ -194,12 +205,14 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                       const SizedBox(height: 32),
 
-                      // Name Field
                       TextFormField(
                         controller: _nameController,
                         decoration: InputDecoration(
                           hintText: t['name'] ?? 'Name',
-                          prefixIcon: const Icon(Icons.person_outline, color: Color(0xFF008080)),
+                          prefixIcon: const Icon(
+                            Icons.person_outline,
+                            color: Color(0xFF008080),
+                          ),
                           filled: true,
                           fillColor: Colors.grey[50],
                           border: OutlineInputBorder(
@@ -212,9 +225,15 @@ class _ContactPageState extends State<ContactPage> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF008080), width: 2),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF008080),
+                              width: 2,
+                            ),
                           ),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
@@ -225,13 +244,15 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Email Field
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
                           hintText: t['email'] ?? 'Email',
-                          prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF008080)),
+                          prefixIcon: const Icon(
+                            Icons.email_outlined,
+                            color: Color(0xFF008080),
+                          ),
                           filled: true,
                           fillColor: Colors.grey[50],
                           border: OutlineInputBorder(
@@ -244,15 +265,22 @@ class _ContactPageState extends State<ContactPage> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF008080), width: 2),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF008080),
+                              width: 2,
+                            ),
                           ),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
                             return 'Please enter your email';
                           }
-                          if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value.trim())) {
+                          if (!RegExp(r'^[^@]+@[^@]+\.[^@]+')
+                              .hasMatch(value.trim())) {
                             return 'Please enter a valid email';
                           }
                           return null;
@@ -260,7 +288,6 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Message Field
                       TextFormField(
                         controller: _messageController,
                         maxLines: 5,
@@ -268,7 +295,10 @@ class _ContactPageState extends State<ContactPage> {
                           hintText: t['message'] ?? 'Message',
                           prefixIcon: const Padding(
                             padding: EdgeInsets.only(bottom: 80),
-                            child: Icon(Icons.message_outlined, color: Color(0xFF008080)),
+                            child: Icon(
+                              Icons.message_outlined,
+                              color: Color(0xFF008080),
+                            ),
                           ),
                           filled: true,
                           fillColor: Colors.grey[50],
@@ -282,7 +312,10 @@ class _ContactPageState extends State<ContactPage> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Color(0xFF008080), width: 2),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF008080),
+                              width: 2,
+                            ),
                           ),
                           contentPadding: const EdgeInsets.all(16),
                         ),
@@ -295,7 +328,6 @@ class _ContactPageState extends State<ContactPage> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Submit Button
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -322,14 +354,22 @@ class _ContactPageState extends State<ContactPage> {
                                       ),
                                     ),
                                     SizedBox(width: 12),
-                                    Text('Sending...', style: TextStyle(fontSize: 16)),
+                                    Text(
+                                      'Sending...',
+                                      style: TextStyle(fontSize: 16),
+                                    ),
                                   ],
                                 )
                               : Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text(t['sendMessage'] ?? 'Send Message',
-                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                                    Text(
+                                      t['sendMessage'] ?? 'Send Message',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                     const SizedBox(width: 8),
                                     const Icon(Icons.send, size: 18),
                                   ],
@@ -337,16 +377,19 @@ class _ContactPageState extends State<ContactPage> {
                         ),
                       ),
 
-                      // Status Messages
                       if (_statusMessage != null) ...[
                         const SizedBox(height: 16),
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: _isSuccess ? Colors.green[50] : Colors.red[50],
+                            color: _isSuccess
+                                ? Colors.green[50]
+                                : Colors.red[50],
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: _isSuccess ? Colors.green[200]! : Colors.red[200]!,
+                              color: _isSuccess
+                                  ? Colors.green[200]!
+                                  : Colors.red[200]!,
                             ),
                           ),
                           child: Row(
@@ -361,7 +404,9 @@ class _ContactPageState extends State<ContactPage> {
                                 child: Text(
                                   _statusMessage!,
                                   style: TextStyle(
-                                    color: _isSuccess ? Colors.green[800] : Colors.red[800],
+                                    color: _isSuccess
+                                        ? Colors.green[800]
+                                        : Colors.red[800],
                                     fontSize: 14,
                                   ),
                                 ),
@@ -376,7 +421,6 @@ class _ContactPageState extends State<ContactPage> {
               ),
             ),
 
-            // Contact Info
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Container(
@@ -418,7 +462,6 @@ class _ContactPageState extends State<ContactPage> {
 
             const SizedBox(height: 24),
 
-            // Footer
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),

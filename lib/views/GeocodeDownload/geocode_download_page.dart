@@ -338,7 +338,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     return _layerUrls[id] ?? _layerUrls[_levelValue] ?? '';
   }
 
-  // Used by `_featureInfoPill` so it is no longer unreferenced.
   String get _layerTitle {
     final id = _layerIdForLevel(_levelValue);
     return _layerTitles[id] ??
@@ -353,8 +352,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     return 'Division';
   }
 
-  // ── Dedupe helper (by stable key) ────────────────────────────────────────
-
   List<Map<String, dynamic>> _dedupe(
     List<Map<String, dynamic>> list,
     String keyField,
@@ -364,7 +361,7 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     for (final m in list) {
       final k = _clean(m[keyField]);
       if (k.isEmpty) {
-        out.add(m); // keep entries with empty key but don't dedupe on them
+        out.add(m);
         continue;
       }
       if (seen.add(k)) out.add(m);
@@ -1357,8 +1354,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       _highlightPolygons = [];
       _featureCount = 0;
       _error = null;
-
-      // UI — restore the floating panel to its open state
       _filterPanelOpen = true;
       _basemapMenuOpen = false;
       _showCoords = false;
@@ -1481,10 +1476,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     return 'geocode_${layerId}_${safeCode}_$stamp.xlsx';
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // BUILD
-  // ──────────────────────────────────────────────────────────────────────────
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1502,8 +1493,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       ),
     );
   }
-
-  // ── Top bar ───────────────────────────────────────────────────────────────
 
   Widget _buildTopBar() {
     return Container(
@@ -1614,8 +1603,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       ),
     );
   }
-
-  // ── Floating filter panel (AnimatedSize + ClipRRect = no overflow) ────────
 
   Widget _buildFloatingFilterPanel(BuildContext context) {
     final maxHeight = MediaQuery.of(context).size.height - 120;
@@ -1940,8 +1927,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     );
   }
 
-  // ── Level selector ────────────────────────────────────────────────────────
-
   Widget _levelDropdown() {
     return Container(
       width: double.infinity,
@@ -2022,8 +2007,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     );
   }
 
-  // ── Filter card (stable-string-key DropdownButton) ───────────────────────
-
   Widget _filterDropdown({
     required String label,
     required IconData icon,
@@ -2034,7 +2017,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     bool loading = false,
     String? placeholder,
   }) {
-    // Stable string key for a map option.
     String keyOf(Map<String, dynamic> m) {
       final v = _clean(m['value']);
       if (v.isNotEmpty) return 'v:$v';
@@ -2043,7 +2025,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       return 'i:${m['id']}';
     }
 
-    // Build deduped key -> option map (first occurrence wins).
     final seenKeys = <String>{};
     final itemKeys = <String>[];
     final keyToOption = <String, Map<String, dynamic>>{};
@@ -2055,7 +2036,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       }
     }
 
-    // Resolve current value to a key that definitely exists in items.
     String? currentKey;
     if (value != null) {
       final k = keyOf(value);
@@ -2180,8 +2160,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     );
   }
 
-  // ── Map panel with professional UI ────────────────────────────────────────
-
   Widget _buildMapPanel() {
     final fill =
         _highlightFill[_symbolKeyForHighlight] ?? _highlightFill['division']!;
@@ -2228,15 +2206,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
                       )
                       .toList(),
                 ),
-              // `ExpandableAttributionLayer` replaces the deprecated
-              // `RichAttributionWidget`. In current flutter_map it takes:
-              //   - `alignment: Alignment` (standard Alignment, NOT
-              //     AttributionAlignment, which is deprecated)
-              //   - a REQUIRED `expandedBuilder` callback (there is no
-              //     `attributions` list parameter anymore — the old
-              //     `TextSourceAttribution` / `SourceAttribution` types are
-              //     gone entirely, which also clears the associated
-              //     deprecation diagnostics).
               ExpandableAttributionLayer(
                 alignment: Alignment.bottomLeft,
                 expandedBuilder: (context) => const Padding(
@@ -2324,8 +2293,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     );
   }
 
-  // ── Zoom controls ─────────────────────────────────────────────────────────
-
   Widget _zoomControls() {
     return Material(
       elevation: 6,
@@ -2373,8 +2340,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       ),
     );
   }
-
-  // ── Basemap switcher ──────────────────────────────────────────────────────
 
   Widget _basemapSwitcher() {
     return Material(
@@ -2472,8 +2437,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
     );
   }
 
-  // ── Feature info pill ─────────────────────────────────────────────────────
-
   Widget _featureInfoPill(Color line) {
     return Material(
       elevation: 6,
@@ -2494,8 +2457,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
               decoration: BoxDecoration(color: line, shape: BoxShape.circle),
             ),
             const SizedBox(width: 6),
-            // Uses `_layerTitle` (previously unreferenced) so the
-            // human-readable title from the DB shows up here.
             Text(
               _layerTitle,
               style: const TextStyle(
@@ -2520,8 +2481,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       ),
     );
   }
-
-  // ── Coordinates pill ──────────────────────────────────────────────────────
 
   Widget _coordsPill(LatLng ll) {
     return Material(
@@ -2553,8 +2512,6 @@ class _GeocodeDownloadPageState extends State<GeocodeDownloadPage> {
       ),
     );
   }
-
-  // ── Circular map button ───────────────────────────────────────────────────
 
   Widget _mapButton({
     required IconData icon,

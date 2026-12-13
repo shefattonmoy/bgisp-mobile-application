@@ -1,4 +1,3 @@
-// lib/screens/Organization/organization_metadata_tab.dart
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -26,30 +25,17 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
   final OrganizationApi _api = OrganizationApi();
   List<ThematicArea> _thematicAreas = [];
   bool _isLoading = true;
-
   int? _selectedThematicId;
   String _selectedThematicName = '';
   List<MetadataRecord> _metadataRecords = [];
-
-  // ─────────────────────────────────────────────────────────────────────
-  // Option A: keep the raw JSON maps the list endpoint already returned
-  // so Excel export needs NO second network request.
-  // ─────────────────────────────────────────────────────────────────────
   List<Map<String, dynamic>> _metadataRawById = [];
-
   bool _isLoadingData = false;
   String _searchTerm = '';
   int _currentPage = 0;
   final int _rowsPerPage = 6;
-
-  // Per-card download spinner.
   int? _downloadingId;
-
-  // Selection (visual only — no bulk action button).
   bool _selectionMode = false;
   final Set<int> _selectedIds = {};
-
-  // Progress overlay for the per-card Excel export.
   bool _busy = false;
   String _busyMessage = '';
   double? _busyFraction;
@@ -104,11 +90,9 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
 
           if (mounted) {
             setState(() {
-              // Parse for the UI.
               _metadataRecords = rawList
                   .map((m) => MetadataRecord.fromJson(m))
                   .toList();
-              // Keep raw JSON for export — keyed by id for fast lookup.
               _metadataRawById = rawList;
               _isLoadingData = false;
             });
@@ -144,14 +128,9 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
     );
   }
 
-  // ─────────────────────────────────────────────────────────────────────
-  // DOWNLOAD — Option A: no second network call.
-  // ─────────────────────────────────────────────────────────────────────
-
   String get _language =>
       Provider.of<LanguageProvider>(context, listen: false).language;
 
-  /// Look up the raw JSON map the list endpoint already returned.
   Map<String, dynamic>? _rawFor(MetadataRecord r) {
     for (final m in _metadataRawById) {
       if (m['id'] == r.id) return m;
@@ -159,7 +138,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
     return null;
   }
 
-  /// Minimal fallback if the raw map is somehow missing.
   Map<String, dynamic> _summaryMap(MetadataRecord r) => {
     'title': r.title,
     'contributor': r.contributor,
@@ -204,7 +182,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
         );
       }
     } catch (e, st) {
-      // Log the stack trace so failures can be diagnosed in the console.
       debugPrint('Metadata Excel download failed: $e\n$st');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -227,10 +204,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
     }
   }
 
-  // ─────────────────────────────────────────────────────────────────────
-  // SELECTION (visual only)
-  // ─────────────────────────────────────────────────────────────────────
-
   void _toggleSelection(MetadataRecord record) {
     setState(() {
       if (!_selectionMode) _selectionMode = true;
@@ -249,10 +222,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
       _selectedIds.clear();
     });
   }
-
-  // ─────────────────────────────────────────────────────────────────────
-  // FILTER / PAGING
-  // ─────────────────────────────────────────────────────────────────────
 
   List<MetadataRecord> get _filteredRecords {
     if (_searchTerm.isEmpty) return _metadataRecords;
@@ -313,10 +282,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
     };
     return colors[name] ?? const Color(0xFF64748b);
   }
-
-  // ─────────────────────────────────────────────────────────────────────
-  // BUILD
-  // ─────────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -556,7 +521,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
 
     return Column(
       children: [
-        // Search row — no back arrow, no count pill.
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
           child: TextField(
@@ -595,7 +559,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
           ),
         ),
 
-        // Records list
         Expanded(
           child: _isLoadingData
               ? const Center(child: CircularProgressIndicator())
@@ -609,7 +572,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
                 ),
         ),
 
-        // Pagination
         if (_totalPages > 1)
           Container(
             padding: const EdgeInsets.all(10),
@@ -659,7 +621,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          // Card content
           Column(
             children: [
               Container(
@@ -786,7 +747,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
             ],
           ),
 
-          // Tap overlay (details / long-press selection)
           Positioned.fill(
             child: Material(
               color: Colors.transparent,
@@ -822,7 +782,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
             ),
           ),
 
-          // Selection checkbox (visual only)
           Positioned(
             top: 8,
             left: 8,
@@ -850,7 +809,6 @@ class _OrganizationMetadataTabState extends State<OrganizationMetadataTab> {
             ),
           ),
 
-          // Per-card download button
           Positioned(
             top: 8,
             right: 8,

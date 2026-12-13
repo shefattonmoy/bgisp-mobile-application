@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
+
 import '../../models/ThematicArea/thematic_area.dart';
+
 import 'package:http/http.dart' as http;
+
 import '../../constants/constant.dart';
 import '../../models/Organization/organization.dart';
 
@@ -37,10 +40,6 @@ class OrganizationApi {
     }
   }
 
-  /// Derives the distinct organization types from the existing
-  /// `/api/get_member_organizations/` response. No new endpoint needed.
-  ///
-  /// Pass [preloaded] to reuse an already-fetched list.
   Future<List<OrganizationType>> getOrganizationTypes({
     String lang = 'en',
     List<MemberOrganization>? preloaded,
@@ -158,7 +157,6 @@ class OrganizationApi {
     }
   }
 
-  // Get data records for a specific organization and thematic area
   Future<List<Map<String, dynamic>>> getDataByOrgAndThematicArea(
     int organizationId,
     int thematicAreaId,
@@ -182,7 +180,6 @@ class OrganizationApi {
     }
   }
 
-  // Get metadata records for a specific organization and thematic area
   Future<List<Map<String, dynamic>>> getMetadataByOrgAndThematicArea(
     int organizationId,
     int thematicAreaId,

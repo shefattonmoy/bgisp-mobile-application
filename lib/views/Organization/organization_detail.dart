@@ -52,7 +52,6 @@ class _OrganizationDetailPageState extends State<OrganizationDetailPage>
       ),
       body: Column(
         children: [
-          // Organization Header
           Container(
             padding: const EdgeInsets.all(20),
             color: Colors.white,
@@ -108,7 +107,6 @@ class _OrganizationDetailPageState extends State<OrganizationDetailPage>
             ),
           ),
 
-          // Tab Bar
           TabBar(
             controller: _tabController,
             isScrollable: true,
@@ -123,7 +121,6 @@ class _OrganizationDetailPageState extends State<OrganizationDetailPage>
             ],
           ),
 
-          // TabBarView wrapped in Expanded to fix unbounded height
           Expanded(
             child: TabBarView(
               controller: _tabController,

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class NewsEventsSection extends StatelessWidget {
- NewsEventsSection({super.key});
+  NewsEventsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -10,12 +10,10 @@ class NewsEventsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section Header
           Padding(
             padding: const EdgeInsets.only(left: 10, bottom: 15),
             child: Row(
               children: [
-                // News icon
                 Container(
                   width: 40,
                   height: 40,
@@ -50,9 +48,7 @@ class NewsEventsSection extends StatelessWidget {
                 const Spacer(),
                 // View All button
                 TextButton(
-                  onPressed: () {
-                    // Navigate to all news/events
-                  },
+                  onPressed: () {},
                   style: TextButton.styleFrom(
                     foregroundColor: const Color(0xFF008080),
                     padding: const EdgeInsets.symmetric(
@@ -70,18 +66,14 @@ class NewsEventsSection extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: 4),
-                      Icon(
-                        Icons.arrow_forward,
-                        size: 12,
-                      ),
+                      Icon(Icons.arrow_forward, size: 12),
                     ],
                   ),
                 ),
               ],
             ),
           ),
-          
-          // News Cards Container
+
           Container(
             height: 220,
             decoration: BoxDecoration(
@@ -137,10 +129,7 @@ class NewsEventsSection extends StatelessWidget {
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: color.withValues(alpha: 0.3),
-            width: 1,
-          ),
+          border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
         ),
         child: Material(
           color: Colors.transparent,
@@ -153,7 +142,6 @@ class NewsEventsSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header Row with icon
                   Row(
                     children: [
                       Container(
@@ -198,10 +186,9 @@ class NewsEventsSection extends StatelessWidget {
                       ),
                     ],
                   ),
-                  
+
                   const SizedBox(height: 16),
-                  
-                  // Description
+
                   Expanded(
                     child: Text(
                       description,
@@ -214,10 +201,9 @@ class NewsEventsSection extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  
+
                   const SizedBox(height: 12),
-                  
-                  // Footer with date
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -250,11 +236,7 @@ class NewsEventsSection extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 4),
-                          Icon(
-                            Icons.chevron_right,
-                            size: 10,
-                            color: color,
-                          ),
+                          Icon(Icons.chevron_right, size: 10, color: color),
                         ],
                       ),
                     ],
@@ -285,7 +267,6 @@ class NewsEventsSection extends StatelessWidget {
     }
   }
 
-  // Sample news/events data
   final List<Map<String, dynamic>> _newsEvents = [
     {
       'title': 'GIS Workshop 2024',
@@ -317,7 +298,8 @@ class NewsEventsSection extends StatelessWidget {
     },
     {
       'title': 'System Maintenance',
-      'description': 'Scheduled maintenance and updates for improved system performance.',
+      'description':
+          'Scheduled maintenance and updates for improved system performance.',
       'date': 'Dec 20, 2024',
       'category': 'Update',
       'color': const Color(0xFFe74c3c),

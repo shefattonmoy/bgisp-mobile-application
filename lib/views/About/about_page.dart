@@ -1,5 +1,7 @@
+// lib/views/About/about_page.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../providers/language_provider.dart';
 
 class AboutPage extends StatelessWidget {
@@ -24,7 +26,6 @@ class AboutPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Hero Header
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(40),
@@ -87,7 +88,6 @@ class AboutPage extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
-                  // Mission Card
                   _buildInfoCard(
                     icon: Icons.visibility,
                     title: t['mission'] ?? 'Our Mission',
@@ -96,7 +96,6 @@ class AboutPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  // Vision Card
                   _buildInfoCard(
                     icon: Icons.public,
                     title: t['vision'] ?? 'Our Vision',
@@ -105,7 +104,6 @@ class AboutPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  // Objective Card
                   _buildInfoCard(
                     icon: Icons.gps_fixed,
                     title: t['objective'] ?? 'Our Objective',
@@ -114,19 +112,21 @@ class AboutPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  // Description Card
-                  _buildInfoCard(
+                  _buildParagraphCard(
                     icon: Icons.info_outline,
                     title: t['aboutBgisp'] ?? 'About BGISP',
-                    description:
-                        '${t['aboutBgispDesc1'] ?? ''}\n\n${t['aboutBgispDesc2'] ?? ''}\n\n${t['aboutBgispDesc3'] ?? ''}\n\n${t['aboutBgispDesc4'] ?? ''}',
+                    paragraphs: [
+                      t['aboutBgispDesc1'] ?? '',
+                      t['aboutBgispDesc2'] ?? '',
+                      t['aboutBgispDesc3'] ?? '',
+                      t['aboutBgispDesc4'] ?? '',
+                    ],
                     color: const Color(0xFF8e44ad),
                   ),
                 ],
               ),
             ),
 
-            // Footer
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -153,6 +153,7 @@ class AboutPage extends StatelessWidget {
     );
   }
 
+  /// Standard info card — one block of justified body text.
   Widget _buildInfoCard({
     required IconData icon,
     required String title,
@@ -204,12 +205,82 @@ class AboutPage extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             description,
+            textAlign: TextAlign.justify,
             style: TextStyle(
               fontSize: 15,
               height: 1.7,
               color: Colors.grey[700],
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  /// Paragraph card — each paragraph is its own justified Text, so the
+  /// last line of each paragraph starts flush-left instead of stretching.
+  Widget _buildParagraphCard({
+    required IconData icon,
+    required String title,
+    required List<String> paragraphs,
+    required Color color,
+  }) {
+    final visible = paragraphs.where((p) => p.trim().isNotEmpty).toList();
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 20,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [color, color.withValues(alpha: 0.6)],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: Colors.white, size: 24),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          for (int i = 0; i < visible.length; i++) ...[
+            Text(
+              visible[i],
+              textAlign: TextAlign.justify,
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.7,
+                color: Colors.grey[700],
+              ),
+            ),
+            if (i < visible.length - 1) const SizedBox(height: 14),
+          ],
         ],
       ),
     );

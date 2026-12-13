@@ -1,4 +1,3 @@
-// lib/services/download_service.dart
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -78,7 +77,6 @@ class DownloadService {
     },
   };
 
-  /// Ordered list of (jsonKey, labelKey) — also used as column order for multi-export.
   static const List<MapEntry<String, String>> _metadataFieldOrder = [
     MapEntry('title', 'title'),
     MapEntry('contributor', 'contributor'),
@@ -106,12 +104,6 @@ class DownloadService {
     MapEntry('cost_per_unit', 'costPerUnit'),
   ];
 
-  // ---------------------------------------------------------------------------
-  // KEY NORMALIZATION
-  // Accepts snake_case / camelCase / kebab-case JSON. Returns a map keyed
-  // by snake_case (matching _metadataFieldOrder).
-  // ---------------------------------------------------------------------------
-
   static Map<String, dynamic> _normalizeRecord(Map<String, dynamic> raw) {
     final out = <String, dynamic>{};
     for (final entry in raw.entries) {
@@ -137,10 +129,6 @@ class DownloadService {
     }
     return buf.toString().replaceAll('-', '_').replaceAll(RegExp(r'__+'), '_');
   }
-
-  // ---------------------------------------------------------------------------
-  // METADATA EXPORT — single record (two-column Field/Value sheet)
-  // ---------------------------------------------------------------------------
 
   static Future<void> downloadMetadataExcel({
     required Map<String, dynamic> record,
@@ -202,10 +190,6 @@ class DownloadService {
 
     onProgress?.call('Saved to device storage.', fraction: 1.0);
   }
-
-  // ---------------------------------------------------------------------------
-  // METADATA EXPORT — multiple records (one row per record, wide table)
-  // ---------------------------------------------------------------------------
 
   static Future<void> downloadMetadataExcelMulti({
     required List<Map<String, dynamic>> records,
@@ -285,10 +269,6 @@ class DownloadService {
     onProgress?.call('Saved to device storage.', fraction: 1.0);
   }
 
-  // ---------------------------------------------------------------------------
-  // DATA DOWNLOAD (ZIP)
-  // ---------------------------------------------------------------------------
-
   static Future<void> downloadDataZip({
     required List<int> ids,
     required String title,
@@ -350,10 +330,6 @@ class DownloadService {
     onProgress?.call('Saved to device storage.', fraction: 1.0);
   }
 
-  // ---------------------------------------------------------------------------
-  // GEOCODE EXPORT
-  // ---------------------------------------------------------------------------
-
   static Future<void> downloadGeocodeExcel({
     required String sheetName,
     required List<String> headers,
@@ -414,15 +390,6 @@ class DownloadService {
     onProgress?.call('Saved to device storage.', fraction: 1.0);
   }
 
-  // ---------------------------------------------------------------------------
-  // PLATFORM-AWARE SAVE
-  //
-  // Android → public Downloads folder (MediaStore; no permission on API 29+).
-  // iOS     → app Documents folder (visible in Files app via Info.plist).
-  // Desktop → user Downloads directory.
-  // Web     → unsupported here (no real filesystem); caller should branch.
-  // ---------------------------------------------------------------------------
-
   static Future<String> _saveToDevice(
     Uint8List bytes,
     String fileName, {
@@ -431,7 +398,6 @@ class DownloadService {
     final safeName = _sanitizeFileName(fileName);
 
     if (Platform.isAndroid) {
-      // MediaStore-backed; writes into the public Downloads folder.
       final result = await PublicFileSaver().save(
         bytes: bytes,
         fileName: safeName,
@@ -444,19 +410,14 @@ class DownloadService {
     }
 
     if (Platform.isIOS) {
-      // App sandbox Documents folder. Make it user-visible via Info.plist:
-      //   <key>UIFileSharingEnabled</key><true/>
-      //   <key>LSSupportsOpeningDocumentsInPlace</key><true/>
       final dir = await getApplicationDocumentsDirectory();
       final file = File('${dir.path}/$safeName');
       await file.writeAsBytes(bytes, flush: true);
       return file.path;
     }
 
-    // Desktop (Windows / macOS / Linux): Downloads directory.
     final downloads = await getDownloadsDirectory();
     if (downloads == null) {
-      // Fallback to documents if Downloads is unavailable.
       final docs = await getApplicationDocumentsDirectory();
       final file = File('${docs.path}/$safeName');
       await file.writeAsBytes(bytes, flush: true);
@@ -466,10 +427,6 @@ class DownloadService {
     await file.writeAsBytes(bytes, flush: true);
     return file.path;
   }
-
-  // ---------------------------------------------------------------------------
-  // HELPERS
-  // ---------------------------------------------------------------------------
 
   static String _sanitizeFileName(String name) {
     final cleaned = name

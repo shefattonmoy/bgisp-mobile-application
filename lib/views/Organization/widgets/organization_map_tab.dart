@@ -37,7 +37,11 @@ class OrganizationMapTab extends StatelessWidget {
           const SizedBox(height: 24),
           const Text(
             'Map View',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF2c3e50)),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF2c3e50),
+            ),
           ),
           const SizedBox(height: 8),
           Padding(
@@ -63,7 +67,11 @@ class OrganizationMapTab extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Map integration coming soon',
-                  style: TextStyle(color: Colors.grey[500], fontSize: 14, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    color: Colors.grey[500],
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),

@@ -33,16 +33,14 @@ class _DataDetailPageState extends State<DataDetailPage> {
 
     setState(() => _isDownloading = true);
     try {
-      // Single endpoint for all cases — same as web DataViewer.jsx.
       await DownloadService.downloadDataZip(
         ids: ids,
         title: record.title ?? 'download',
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Download failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Download failed: $e')));
     } finally {
       if (mounted) setState(() => _isDownloading = false);
     }

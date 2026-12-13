@@ -38,9 +38,6 @@ class _HomePageState extends State<HomePage> {
   int _focalPointsCount = 0;
   bool _isLoading = true;
   String _selectedDrawerItem = 'Home';
-
-  /// Which expandable drawer group is currently open.
-  /// '' = all collapsed. Otherwise 'Committees', 'Tools', or 'Others'.
   String _expandedSection = '';
 
   final ScrollController _scrollController = ScrollController();
@@ -536,7 +533,6 @@ class _HomePageState extends State<HomePage> {
       sectionKey.toLowerCase(),
     );
 
-    // Accordion state: this group is open iff `_expandedSection == sectionKey`.
     final bool isExpanded = _expandedSection == sectionKey;
 
     return Container(
@@ -552,8 +548,6 @@ class _HomePageState extends State<HomePage> {
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
-            // Force a fresh ExpansionTile state whenever the accordion
-            // target changes, so `initiallyExpanded` is honored.
             key: ValueKey('drawer_section_${sectionKey}_$isExpanded'),
             initiallyExpanded: isExpanded,
             leading: Icon(
@@ -748,6 +742,7 @@ class _HomePageState extends State<HomePage> {
       ),
       child: Text(
         text,
+        textAlign: TextAlign.justify,
         style: TextStyle(fontSize: 16, height: 1.8, color: Colors.grey[700]),
       ),
     );
@@ -853,12 +848,12 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 24),
           Text(
             t['objectiveText'] ?? '',
+            textAlign: TextAlign.justify,
             style: TextStyle(
               fontSize: 16,
               height: 1.8,
               color: Colors.grey[700],
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),

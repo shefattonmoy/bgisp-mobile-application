@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:http/http.dart' as http;
+
 import '../../constants/constant.dart';
 
 class GeoportalMapPage extends StatefulWidget {
@@ -33,7 +35,6 @@ class _GeoportalMapPageState extends State<GeoportalMapPage> {
           },
           onPageFinished: (_) async {
             if (mounted) setState(() => _isLoading = false);
-            // Inject layer data after page loads
             await _injectLayerData();
           },
           onWebResourceError: (error) {
@@ -53,7 +54,6 @@ class _GeoportalMapPageState extends State<GeoportalMapPage> {
 
   Future<void> _injectLayerData() async {
     try {
-      // Fetch both APIs in parallel
       final results = await Future.wait([
         _fetchApi('${AppConstants.myAPILink}/api/show-geoportal-sidebar-map/'),
         _fetchApi('${AppConstants.myAPILink}/api/layers/'),
@@ -62,7 +62,6 @@ class _GeoportalMapPageState extends State<GeoportalMapPage> {
       final sidebarLayers = results[0] ?? [];
       final adminLayers = results[1] ?? [];
 
-      // Remove duplicates from sidebar layers
       final seen = <String>{};
       final uniqueSidebar = sidebarLayers.where((item) {
         final id = item['layer_id']?.toString() ?? '';
@@ -71,7 +70,6 @@ class _GeoportalMapPageState extends State<GeoportalMapPage> {
         return true;
       }).toList();
 
-      // Transform admin layers
       final transformedAdmin = adminLayers.map((layer) {
         String fieldName = 'name';
         String fieldCode = 'code';
@@ -100,7 +98,6 @@ class _GeoportalMapPageState extends State<GeoportalMapPage> {
         };
       }).toList();
 
-      // Inject JavaScript to set up the map with layers
       final jsCode =
           '''
         (function() {

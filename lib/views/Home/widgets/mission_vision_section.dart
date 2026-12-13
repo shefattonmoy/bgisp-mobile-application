@@ -1,3 +1,4 @@
+// lib/views/Home/widgets/mission_vision_section.dart
 import 'package:material_ui/material_ui.dart';
 
 class MissionVisionSection extends StatelessWidget {
@@ -99,12 +100,12 @@ class MissionVisionSection extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             t['missionText'] ?? '',
+            textAlign: TextAlign.justify,
             style: const TextStyle(
               fontSize: 16,
               height: 1.6,
               color: Color(0xFF495057),
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -168,12 +169,12 @@ class MissionVisionSection extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             t['visionText'] ?? '',
+            textAlign: TextAlign.justify,
             style: const TextStyle(
               fontSize: 16,
               height: 1.6,
               color: Color(0xFF495057),
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),

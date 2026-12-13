@@ -19,7 +19,7 @@ class _FocalPointPageState extends State<FocalPointPage> {
   String? _error;
   String _searchTerm = '';
   int _currentPage = 0;
-  final int _rowsPerPage = 6; // 6 cards per page
+  final int _rowsPerPage = 6;
 
   @override
   void initState() {

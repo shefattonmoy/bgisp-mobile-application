@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../models/home/visitor_count.dart';
 
 class HomeFooter extends StatelessWidget {
@@ -141,9 +142,7 @@ class HomeFooter extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: InkWell(
-        onTap: () {
-          // Handle link tap
-        },
+        onTap: () {},
         child: Row(
           children: [
             Icon(icon, color: Colors.white54, size: 16),
@@ -169,17 +168,26 @@ class HomeFooter extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           '© ${DateTime.now().year} Bangladesh GIS Platform',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.5),
+            fontSize: 12,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           'All Rights Reserved',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.5),
+            fontSize: 12,
+          ),
         ),
         const SizedBox(height: 16),
         Text(
           'Version 1.0.0',
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.3), fontSize: 11),
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.3),
+            fontSize: 11,
+          ),
         ),
       ],
     );

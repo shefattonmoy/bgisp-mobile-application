@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+
 import 'dart:convert';
+
 import '../../constants/constant.dart';
 import '../../models/Metadata/metadata.dart';
 import 'metadata_detail_page.dart';
@@ -42,10 +44,6 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
           final rawAreas = List<Map<String, dynamic>>.from(
             data['thematic_areas'] ?? [],
           );
-          // Only show thematic areas that actually have metadata.
-          // When a thematic area gains metadata in the future, the next
-          // API call will return it with metadata_count > 0 and it will
-          // appear automatically — no hard-coding required.
           final areas = rawAreas.where((a) {
             final count = (a['metadata_count'] as num?) ?? 0;
             return count > 0;
@@ -468,7 +466,8 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFe67e22).withValues(alpha: 0.3),
+                            color: const Color(0xFFe67e22)
+                                .withValues(alpha: 0.3),
                             blurRadius: 8,
                             offset: const Offset(0, 3),
                           ),
@@ -497,11 +496,15 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide(color: color.withValues(alpha: 0.2)),
+                      borderSide: BorderSide(
+                        color: color.withValues(alpha: 0.2),
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide(color: color.withValues(alpha: 0.2)),
+                      borderSide: BorderSide(
+                        color: color.withValues(alpha: 0.2),
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
@@ -529,7 +532,6 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
               ],
             ),
           ),
-          // Records Grid
           Expanded(
             child: _isLoadingMetadata
                 ? const Center(child: CircularProgressIndicator())
@@ -566,12 +568,13 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
                         _buildRecordCard(_currentPageData[index]),
                   ),
           ),
-          // Pagination
           if (_totalPages > 1)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: color.withValues(alpha: 0.2))),
+                border: Border(
+                  top: BorderSide(color: color.withValues(alpha: 0.2)),
+                ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -823,7 +826,6 @@ class _MetadataViewerPageState extends State<MetadataViewerPage> {
               ],
             ),
           ),
-          // Clickable overlay - Navigate to metadata details
           Material(
             color: Colors.transparent,
             child: InkWell(

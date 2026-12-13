@@ -16,16 +16,10 @@ class OrganizationListPage extends StatefulWidget {
 class _OrganizationListPageState extends State<OrganizationListPage> {
   final OrganizationApi _organizationApi = OrganizationApi();
   final TextEditingController _searchController = TextEditingController();
-
-  // Full list fetched once.
   List<MemberOrganization> _allOrganizations = [];
-
-  // Step 1 — type picker.
   List<OrganizationType> _types = [];
   bool _isLoadingTypes = true;
   String? _typesError;
-
-  // Step 2 — org list for the selected type.
   OrganizationType? _selectedType;
   List<MemberOrganization> _organizationsOfType = [];
   List<MemberOrganization> _filteredOrganizations = [];
@@ -206,8 +200,6 @@ class _OrganizationListPageState extends State<OrganizationListPage> {
     );
   }
 
-  // =================== STEP 1: TYPE PICKER ===================
-
   Widget _buildTypeList(Map<String, String> t) {
     if (_isLoadingTypes) {
       return const Center(child: CircularProgressIndicator());
@@ -301,8 +293,6 @@ class _OrganizationListPageState extends State<OrganizationListPage> {
       ),
     );
   }
-
-  // =================== STEP 2: ORG LIST ===================
 
   Widget _buildOrgList(Map<String, String> t) {
     return Column(

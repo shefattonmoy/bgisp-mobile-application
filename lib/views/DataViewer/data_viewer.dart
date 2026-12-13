@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+
 import 'dart:convert';
+
 import '../../constants/constant.dart';
 import '../../models/DataViewer/data_viewer.dart';
 import '../../services/download_service.dart';
@@ -57,10 +59,6 @@ class _DataViewerPageState extends State<DataViewerPage> {
           final rawAreas = List<Map<String, dynamic>>.from(
             data['thematic_areas'] ?? [],
           );
-          // Only show thematic areas that actually have data.
-          // When a thematic area gains data in the future, the next
-          // API call will return it with data_count > 0 and it will
-          // appear automatically — no hard-coding required.
           final areas = rawAreas.where((a) {
             final count = (a['data_count'] as num?) ?? 0;
             return count > 0;
@@ -216,16 +214,14 @@ class _DataViewerPageState extends State<DataViewerPage> {
     }
 
     try {
-      // Single endpoint for all cases — same as web DataViewer.jsx.
       await DownloadService.downloadDataZip(
         ids: ids,
         title: item.title ?? 'download',
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Download failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Download failed: $e')));
     }
   }
 
@@ -426,7 +422,9 @@ class _DataViewerPageState extends State<DataViewerPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: [BoxShadow(color: color.withValues(alpha: 0.1), blurRadius: 30)],
+        boxShadow: [
+          BoxShadow(color: color.withValues(alpha: 0.1), blurRadius: 30),
+        ],
       ),
       child: Column(
         children: [
@@ -521,7 +519,9 @@ class _DataViewerPageState extends State<DataViewerPage> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide(color: color.withValues(alpha: 0.2)),
+                      borderSide: BorderSide(
+                        color: color.withValues(alpha: 0.2),
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
@@ -591,7 +591,9 @@ class _DataViewerPageState extends State<DataViewerPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: color.withValues(alpha: 0.2))),
+                border: Border(
+                  top: BorderSide(color: color.withValues(alpha: 0.2)),
+                ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

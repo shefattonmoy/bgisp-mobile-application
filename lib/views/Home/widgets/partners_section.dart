@@ -2,9 +2,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-import '../../../api/Home/partner_api.dart';
+import '../../../api/home/partner_api.dart';
 import '../../../models/Partner/partner.dart';
+import '../../../providers/language_provider.dart';
 
 class PartnersSection extends StatefulWidget {
   const PartnersSection({super.key});
@@ -26,7 +28,10 @@ class _PartnersSectionState extends State<PartnersSection>
   List<Partner> _partners = const [];
   bool _isLoading = true;
   String? _error;
-  final String _language = 'en';
+
+  /// The language code we last fetched for. Starts as null so the first
+  /// didChangeDependencies always triggers a fetch.
+  String? _lastFetchedLanguage;
 
   @override
   void initState() {
@@ -42,18 +47,28 @@ class _PartnersSectionState extends State<PartnersSection>
     _pulseAnimation = Tween<double>(begin: 1.0, end: 1.05).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
-
-    _loadPartners();
   }
 
-  Future<void> _loadPartners() async {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // LanguageProvider lives above this widget. Read it every time the
+    // dependencies change, so we react to notifyListeners() from the provider.
+    final lang = Provider.of<LanguageProvider>(context).language;
+    if (_lastFetchedLanguage != lang) {
+      _lastFetchedLanguage = lang;
+      _loadPartners(lang);
+    }
+  }
+
+  Future<void> _loadPartners(String language) async {
     setState(() {
       _isLoading = true;
       _error = null;
     });
 
     try {
-      final partners = await _api.fetchPartners(language: _language);
+      final partners = await _api.fetchPartners(language: language);
       if (!mounted) return;
       setState(() {
         _partners = partners;
@@ -68,6 +83,11 @@ class _PartnersSectionState extends State<PartnersSection>
         _isLoading = false;
       });
     }
+  }
+
+  void _retry() {
+    final lang = _lastFetchedLanguage ?? 'en';
+    _loadPartners(lang);
   }
 
   void _startAutoRotate() {
@@ -94,6 +114,8 @@ class _PartnersSectionState extends State<PartnersSection>
 
   @override
   Widget build(BuildContext context) {
+    final t = Provider.of<LanguageProvider>(context).t;
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
@@ -138,9 +160,9 @@ class _PartnersSectionState extends State<PartnersSection>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildHeader(),
+                  _buildHeader(t),
                   const SizedBox(height: 30),
-                  SizedBox(height: 420, child: _buildBody()),
+                  SizedBox(height: 420, child: _buildBody(t)),
                   if (!_isLoading && _error == null && _partners.isNotEmpty)
                     _buildDotIndicators(),
                 ],
@@ -152,7 +174,7 @@ class _PartnersSectionState extends State<PartnersSection>
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(Map<String, String> t) {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -163,9 +185,9 @@ class _PartnersSectionState extends State<PartnersSection>
           children: [
             Icon(Icons.cloud_off, size: 42, color: Colors.grey.shade400),
             const SizedBox(height: 12),
-            const Text(
-              'Could not load partners',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+            Text(
+              t['partnersLoadError'] ?? 'Could not load partners',
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
             ),
             const SizedBox(height: 6),
             Text(
@@ -177,9 +199,9 @@ class _PartnersSectionState extends State<PartnersSection>
             ),
             const SizedBox(height: 12),
             TextButton.icon(
-              onPressed: _loadPartners,
+              onPressed: _retry,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('Retry'),
+              label: Text(t['retry'] ?? 'Retry'),
             ),
           ],
         ),
@@ -190,21 +212,24 @@ class _PartnersSectionState extends State<PartnersSection>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.handshake_outlined,
-                size: 42, color: Colors.grey.shade400),
+            Icon(
+              Icons.handshake_outlined,
+              size: 42,
+              color: Colors.grey.shade400,
+            ),
             const SizedBox(height: 10),
             Text(
-              'No partners yet',
+              t['partnersEmpty'] ?? 'No partners yet',
               style: TextStyle(color: Colors.grey.shade600),
             ),
           ],
         ),
       );
     }
-    return _buildPartnersCarousel();
+    return _buildPartnersCarousel(t);
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(Map<String, String> t) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -238,9 +263,9 @@ class _PartnersSectionState extends State<PartnersSection>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ).createShader(bounds),
-          child: const Text(
-            'Our Partners',
-            style: TextStyle(
+          child: Text(
+            t['ourPartners'] ?? 'Our Partners',
+            style: const TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.w800,
               color: Colors.white,
@@ -249,7 +274,8 @@ class _PartnersSectionState extends State<PartnersSection>
         ),
         const SizedBox(height: 10),
         Text(
-          'Collaborating with leading organizations worldwide',
+          t['partnersSubtitle'] ??
+              'Collaborating with leading organizations worldwide',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 18, color: Colors.grey.shade600),
         ),
@@ -257,7 +283,7 @@ class _PartnersSectionState extends State<PartnersSection>
     );
   }
 
-  Widget _buildPartnersCarousel() {
+  Widget _buildPartnersCarousel(Map<String, String> t) {
     return PageView.builder(
       controller: _pageController,
       onPageChanged: (index) {
@@ -267,23 +293,17 @@ class _PartnersSectionState extends State<PartnersSection>
       physics: const BouncingScrollPhysics(),
       pageSnapping: true,
       itemBuilder: (context, index) {
-        return _buildPartnerCard(_partners[index]);
+        return _buildPartnerCard(_partners[index], t);
       },
     );
   }
 
-  Widget _buildPartnerCard(Partner partner) {
+  Widget _buildPartnerCard(Partner partner, Map<String, String> t) {
     final isHovered = _hoveredPartnerId == partner.id;
 
-    // Deprecated Matrix4.translate / .scale replaced with the *ByDouble forms.
     final transform = Matrix4.identity()
       ..translateByDouble(0.0, isHovered ? -10.0 : 0.0, 0.0, 1.0)
-      ..scaleByDouble(
-        isHovered ? 1.02 : 1.0,
-        isHovered ? 1.02 : 1.0,
-        1.0,
-        1.0,
-      );
+      ..scaleByDouble(isHovered ? 1.02 : 1.0, isHovered ? 1.02 : 1.0, 1.0, 1.0);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -315,7 +335,6 @@ class _PartnersSectionState extends State<PartnersSection>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Logo area
                     Container(
                       height: 180,
                       decoration: const BoxDecoration(
@@ -336,7 +355,6 @@ class _PartnersSectionState extends State<PartnersSection>
                         child: _buildLogo(partner),
                       ),
                     ),
-                    // Info
                     Flexible(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -396,17 +414,15 @@ class _PartnersSectionState extends State<PartnersSection>
                             if ((partner.website ?? '').isNotEmpty) ...[
                               const SizedBox(height: 15),
                               TextButton.icon(
-                                onPressed: () {
-                                  // Hook up url_launcher if desired.
-                                },
+                                onPressed: () {},
                                 icon: const Icon(
                                   Icons.open_in_new,
                                   size: 14,
                                   color: Color(0xFF008080),
                                 ),
-                                label: const Text(
-                                  'Visit Website',
-                                  style: TextStyle(
+                                label: Text(
+                                  t['website'] ?? 'Visit Website',
+                                  style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFF008080),
@@ -494,8 +510,7 @@ class _PartnersSectionState extends State<PartnersSection>
                 boxShadow: index == _currentPartnerIndex
                     ? [
                         BoxShadow(
-                          color: const Color(0xFF008080)
-                              .withValues(alpha: 0.3),
+                          color: const Color(0xFF008080).withValues(alpha: 0.3),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),

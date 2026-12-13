@@ -62,7 +62,6 @@ class _StatisticCardState extends State<StatisticCard> {
             borderRadius: BorderRadius.circular(15),
             child: Stack(
               children: [
-                // Simple Row layout - NO nested Column
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -71,7 +70,6 @@ class _StatisticCardState extends State<StatisticCard> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // Small Icon
                       Container(
                         width: 36,
                         height: 36,
@@ -84,7 +82,6 @@ class _StatisticCardState extends State<StatisticCard> {
 
                       const SizedBox(width: 10),
 
-                      // Value text
                       Text(
                         widget.value,
                         style: TextStyle(
@@ -96,7 +93,6 @@ class _StatisticCardState extends State<StatisticCard> {
 
                       const SizedBox(width: 8),
 
-                      // Label text
                       Expanded(
                         child: Text(
                           widget.label,
@@ -113,7 +109,6 @@ class _StatisticCardState extends State<StatisticCard> {
                   ),
                 ),
 
-                // Hover effect bar
                 if (isClickable)
                   Positioned(
                     bottom: 0,
@@ -124,13 +119,15 @@ class _StatisticCardState extends State<StatisticCard> {
                       height: _isHovered ? 3 : 0,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [widget.color, widget.color.withValues(alpha: 0.6)],
+                          colors: [
+                            widget.color,
+                            widget.color.withValues(alpha: 0.6),
+                          ],
                         ),
                       ),
                     ),
                   ),
 
-                // Ripple overlay
                 if (isClickable)
                   Positioned.fill(
                     child: Material(

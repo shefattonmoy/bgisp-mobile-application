@@ -1,4 +1,3 @@
-// lib/screens/Organization/organization_data_tab.dart
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -23,7 +22,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
   final OrganizationApi _api = OrganizationApi();
   List<ThematicArea> _thematicAreas = [];
   bool _isLoading = true;
-
   int? _selectedThematicId;
   String _selectedThematicName = '';
   List<Map<String, dynamic>> _dataRecords = [];
@@ -31,8 +29,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
   String _searchTerm = '';
   int _currentPage = 0;
   final int _rowsPerPage = 6;
-
-  // Per-card download spinner.
   int? _downloadingId;
 
   @override
@@ -114,10 +110,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // DOWNLOAD (per-card only)
-  // ---------------------------------------------------------------------------
-
   Future<void> _downloadFile(Map<String, dynamic> record) async {
     final id = record['id'];
     if (id is! int) {
@@ -149,10 +141,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
       if (mounted) setState(() => _downloadingId = null);
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // FILTER / PAGING
-  // ---------------------------------------------------------------------------
 
   List<Map<String, dynamic>> get _filteredRecords {
     if (_searchTerm.isEmpty) return _dataRecords;
@@ -248,10 +236,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // BUILD
-  // ---------------------------------------------------------------------------
-
   @override
   Widget build(BuildContext context) {
     final langProvider = Provider.of<LanguageProvider>(context);
@@ -338,7 +322,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
 
     return Column(
       children: [
-        // Search row with a back button to return to the thematic grid.
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
           child: Row(
@@ -390,7 +373,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
           ),
         ),
 
-        // Records
         Expanded(
           child: _isLoadingData
               ? const Center(child: CircularProgressIndicator())
@@ -404,7 +386,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
                 ),
         ),
 
-        // Pagination
         if (_totalPages > 1)
           Container(
             padding: const EdgeInsets.all(10),
@@ -547,7 +528,6 @@ class _OrganizationDataTabState extends State<OrganizationDataTab> {
             ),
             const SizedBox(width: 8),
 
-            // Per-card download button (only download entry point)
             if (isDownloading)
               const SizedBox(
                 width: 28,

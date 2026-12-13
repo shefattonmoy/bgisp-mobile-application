@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../../constants/constant.dart';
 import '../../models/home/home_stats.dart';
 import '../../models/home/visitor_count.dart';
@@ -128,8 +130,6 @@ class HomeApi {
             headers: {'Content-Type': 'application/json'},
           )
           .timeout(const Duration(seconds: 10));
-    } catch (e) {
-      // Silent
-    }
+    } catch (e) {}
   }
 }

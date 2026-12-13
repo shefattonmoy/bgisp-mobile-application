@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../api/Gallery/gallery_api.dart';
 import '../../models/Gallery/gallery.dart';
 import '../../providers/language_provider.dart';
@@ -364,7 +365,6 @@ class _GalleryPageState extends State<GalleryPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Full width image
             ClipRRect(
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(16),
@@ -410,13 +410,13 @@ class _GalleryPageState extends State<GalleryPage> {
                             ),
                           ),
                   ),
-                  // Overlay on hover
                   Positioned.fill(
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () => _showImageDialog(item),
-                        splashColor: const Color(0xFF008080).withValues(alpha: 0.2),
+                        splashColor: const Color(0xFF008080)
+                            .withValues(alpha: 0.2),
                         child: const Center(
                           child: Icon(
                             Icons.fullscreen,
@@ -427,7 +427,6 @@ class _GalleryPageState extends State<GalleryPage> {
                       ),
                     ),
                   ),
-                  // Title badge on image
                   Positioned(
                     bottom: 0,
                     left: 0,
@@ -483,7 +482,6 @@ class _GalleryPageState extends State<GalleryPage> {
                 ],
               ),
             ),
-            // Description below image
             if (item.shortDetails != null)
               Padding(
                 padding: const EdgeInsets.all(12),
@@ -499,7 +497,6 @@ class _GalleryPageState extends State<GalleryPage> {
       ),
     );
   }
-
 
   Widget _buildPageBtn(IconData icon, bool enabled, VoidCallback onTap) {
     return GestureDetector(
@@ -518,5 +515,4 @@ class _GalleryPageState extends State<GalleryPage> {
       ),
     );
   }
-
 }

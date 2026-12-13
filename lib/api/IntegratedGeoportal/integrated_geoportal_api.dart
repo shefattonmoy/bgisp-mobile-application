@@ -50,7 +50,6 @@ class ArcGISApi {
 
   ArcGISApi({required this.baseUrl});
 
-  /// Get layer info from FeatureServer
   Future<ArcGISLayerInfo> getLayerInfo(String layerUrl) async {
     try {
       final url = '$layerUrl?f=json';
@@ -66,8 +65,6 @@ class ArcGISApi {
     }
   }
 
-  /// Query features from ArcGIS FeatureServer
-  /// Returns all features or filtered by where clause
   Future<List<ArcGISFeature>> queryFeatures({
     required String layerUrl,
     String where = '1=1',
@@ -101,7 +98,6 @@ class ArcGISApi {
     }
   }
 
-  /// Get sidebar layers from your Django API
   Future<List<Map<String, dynamic>>> getSidebarLayers(String apiUrl) async {
     try {
       final response = await http.get(
