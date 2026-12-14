@@ -1,9 +1,7 @@
-// lib/screens/Home/widgets/partners_section.dart
 import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 import '../../../api/home/partner_api.dart';
 import '../../../models/Partner/partner.dart';
 import '../../../providers/language_provider.dart';
@@ -28,9 +26,6 @@ class _PartnersSectionState extends State<PartnersSection>
   List<Partner> _partners = const [];
   bool _isLoading = true;
   String? _error;
-
-  /// The language code we last fetched for. Starts as null so the first
-  /// didChangeDependencies always triggers a fetch.
   String? _lastFetchedLanguage;
 
   @override
@@ -52,8 +47,6 @@ class _PartnersSectionState extends State<PartnersSection>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // LanguageProvider lives above this widget. Read it every time the
-    // dependencies change, so we react to notifyListeners() from the provider.
     final lang = Provider.of<LanguageProvider>(context).language;
     if (_lastFetchedLanguage != lang) {
       _lastFetchedLanguage = lang;
@@ -102,6 +95,34 @@ class _PartnersSectionState extends State<PartnersSection>
         curve: Curves.easeInOut,
       );
     });
+  }
+
+  Future<void> _openWebsite(String rawUrl) async {
+    final trimmed = rawUrl.trim();
+    if (trimmed.isEmpty) return;
+
+    final normalised = trimmed.contains('://') ? trimmed : 'https://$trimmed';
+
+    Uri uri;
+    try {
+      uri = Uri.parse(normalised);
+    } catch (_) {
+      _showSnack('Invalid website URL');
+      return;
+    }
+
+    try {
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok) _showSnack('Could not open website');
+    } catch (e) {
+      _showSnack('Could not open website: $e');
+    }
+  }
+
+  void _showSnack(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -414,7 +435,7 @@ class _PartnersSectionState extends State<PartnersSection>
                             if ((partner.website ?? '').isNotEmpty) ...[
                               const SizedBox(height: 15),
                               TextButton.icon(
-                                onPressed: () {},
+                                onPressed: () => _openWebsite(partner.website!),
                                 icon: const Icon(
                                   Icons.open_in_new,
                                   size: 14,
